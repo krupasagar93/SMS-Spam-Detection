@@ -1,135 +1,116 @@
-# SMS Spam Detection Using Machine Learning
+# SMS Spam Detection | Machine Learning & NLP
 
 ## Project Overview
-This project uses Natural Language Processing (NLP) and Machine Learning to classify SMS messages as **Spam** or **Ham (Legitimate)**.
-
-The SMS Spam Collection dataset contains more than 5,500 labeled messages, with approximately 13% spam messages.
+This project uses Natural Language Processing (NLP) and machine learning to classify SMS messages as Spam or Ham (legitimate messages). It applies text preprocessing, TF-IDF feature extraction, and classification algorithms to identify unwanted messages.
 
 ## Objectives
-- Detect spam and legitimate SMS messages.
-- Perform text preprocessing and cleaning.
+- Analyze and understand SMS message patterns.
+- Clean and preprocess text data.
 - Convert text into numerical features using TF-IDF.
-- Train and compare Machine Learning models.
+- Train and compare machine learning classification models.
 - Evaluate model performance using classification metrics.
-- Build a reusable SMS prediction system.
+- Predict whether new SMS messages are Spam or Ham.
 
 ## Dataset
 **Dataset:** SMS Spam Collection
 
-**Source:** [Kaggle – SMS Spam Collection Dataset](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset)
-
-**Features:**
-- `label`: Spam or Ham
-- `message`: SMS text
+- Original records: 5,572
+- Records after duplicate removal: 5,169
+- Ham messages: 4,516
+- Spam messages: 653
+- Training records: 4,135
+- Testing records: 1,034
 
 ## Technologies Used
 - Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
+- Pandas and NumPy
+- Matplotlib and Seaborn
 - NLTK
 - Scikit-learn
-- TF-IDF Vectorizer
-- Jupyter Notebook
+- TF-IDF
 - Joblib
 
-## Machine Learning Algorithms
+## Project Workflow
+1. Data loading and inspection
+2. Data cleaning and duplicate removal
+3. Exploratory Data Analysis (EDA)
+4. Text preprocessing and stopword removal
+5. Label encoding (Ham = 0, Spam = 1)
+6. Stratified train-test splitting (80:20)
+7. TF-IDF feature extraction with 5,000 features
+8. Model training and comparison
+9. Model evaluation
+10. Prediction on new SMS messages
+11. Model saving using Joblib
+
+## Machine Learning Models
+Two classification algorithms were implemented:
+
 1. Multinomial Naive Bayes
 2. Logistic Regression
 
-## Project Workflow
-1. Dataset loading
-2. Data inspection and cleaning
-3. Exploratory Data Analysis (EDA)
-4. Text preprocessing
-5. Label encoding
-6. Train-test splitting
-7. TF-IDF feature extraction
-8. Model training
-9. Model evaluation
-10. SMS spam prediction
-11. Model saving
-
-## Evaluation Metrics
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-
-## Project Structure
-
-```text
-SMS-Spam-Detection/
-│
-├── dataset/
-│   └── spam.csv
-│
-├── notebooks/
-│   └── spam_detection.ipynb
-│
-├── src/
-│   └── train.py
-│
-├── requirements.txt
-├── README.md
-└── spam_detection_model.pkl
-```
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-## How to Run
-
-Open the Jupyter Notebook:
-
-```bash
-jupyter notebook
-```
-
-Run the notebook cells sequentially to preprocess the data, train models, evaluate performance, and test SMS predictions.
-
 ## Model Performance
 
-Actual model results will be added after training.
+The following results were obtained on the held-out test dataset of 1,034 messages.
 
-| Metric | Naive Bayes | Logistic Regression |
-|---|---|---|
-| Accuracy | To be updated | To be updated |
-| Precision | To be updated | To be updated |
-| Recall | To be updated | To be updated |
-| F1-score | To be updated | To be updated |
+| Evaluation Metric | Naive Bayes | Logistic Regression |
+|---|---:|---:|
+| Accuracy | 96.62% | 95.94% |
+| Precision | 98.98% | 98.90% |
+| Recall | 74.05% | 68.70% |
+| F1-score | 84.72% | 81.08% |
 
-## Sample Predictions
+### Best Performing Model
+**Multinomial Naive Bayes**
 
-| SMS Message | Expected Category |
+- Accuracy: 96.62%
+- Precision: 98.98%
+- Recall: 74.05%
+- F1-score: 84.72%
+
+Naive Bayes achieved better overall results than Logistic Regression on the test dataset, particularly in recall and F1-score.
+
+## Prediction Examples
+
+| SMS Message | Prediction |
 |---|---|
-| Congratulations! You won a free prize. | Spam |
-| Hey, are you coming tomorrow? | Ham |
-| Claim your free cash reward now! | Spam |
-| Meeting starts at 10 AM. | Ham |
+| Congratulations! You won a free iPhone. Claim now! | Spam |
+| Hey, are you coming to college tomorrow? | Ham |
+| URGENT! Your bank account is blocked. Click this link now! | Spam |
+| Meeting postponed to 5 PM. Please inform everyone. | Ham |
+| FREE entry in a weekly competition. Text WIN now! | Spam |
+
+## Model Saving
+The trained Naive Bayes pipeline was saved using Joblib as:
+
+`spam_detection_model.pkl`
+
+The saved pipeline includes TF-IDF vectorization and the trained classifier.
+
+## How to Run the Project
+
+1. Clone this repository.
+2. Install dependencies:
+
+   `pip install -r requirements.txt`
+
+3. Download the SMS Spam Collection dataset.
+4. Place the dataset in the appropriate local data folder.
+5. Open the Jupyter Notebook.
+6. Run all cells to train, evaluate, and test the model.
+
+## Limitations
+- The dataset contains an imbalance between Ham and Spam messages.
+- The model may not recognize new spam patterns or unfamiliar language.
+- Performance may change when tested on messages from different sources or time periods.
+- Recall of 74.05% means some spam messages were missed.
 
 ## Future Improvements
-- Develop a Flask web application.
-- Add real-time SMS classification.
-- Improve model performance through hyperparameter tuning.
-- Explore additional NLP techniques.
+- Improve spam detection recall.
+- Experiment with n-gram TF-IDF features.
+- Apply hyperparameter tuning.
+- Explore advanced NLP models such as BERT.
+- Deploy the model using Flask.
 
 ## Author
-Data Science and Machine Learning Project
-
----
-
-**Note:** Model performance values will be updated after actual evaluation.
+Data Science | Machine Learning | Natural Language Processing
